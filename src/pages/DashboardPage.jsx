@@ -99,6 +99,11 @@ export default function DashboardPage() {
       </div>
     );
   }
+function maskCardNumber(num) {
+  const clean = String(num || "").replace(/\s+/g, "");
+  if (clean.length <= 4) return clean;
+  return `•••• •••• •••• ${clean.slice(-4)}`;
+}
 
   const accounts = Array.isArray(dashboard?.accounts) ? dashboard.accounts : [];
   const cards = Array.isArray(dashboard?.cards) ? dashboard.cards : [];
@@ -215,8 +220,9 @@ export default function DashboardPage() {
 
                 <div>
                   <p className="font-mono text-base sm:text-lg tracking-widest text-white">
-                    {formatCardNumber(card.cardNumber)}
-                  </p>
+  {maskCardNumber(card.cardNumber)}
+</p>
+
                 </div>
 
                 <div className="flex items-end justify-between">
