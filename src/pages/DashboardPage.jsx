@@ -112,9 +112,13 @@ function maskCardNumber(num) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-        <h2 className="text-xl font-semibold text-white">
+    <h2
+  style={{ color: "#ffffff" }}
+  className="text-xl font-semibold text-white"
+>
   {profile?.fullName || profile?.username || "Account Overview"}
 </h2>
+
 
 
           <p className="text-sm text-slate-400">
